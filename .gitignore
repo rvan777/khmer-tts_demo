@@ -1,0 +1,96 @@
+cd ~/khmer-tts
+
+cat > .gitignore <<'EOF'
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+khmer-tts/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# ---------------------------------------------------------------------------
+# Environment / secrets
+# ---------------------------------------------------------------------------
+.env
+.env.local
+*.key
+secrets.json
+
+# ---------------------------------------------------------------------------
+# Project-specific: TTS artifacts
+# ---------------------------------------------------------------------------
+# Per-sentence WAV files (regenerable, can be huge)
+out_wavs/
+*.wav
+
+# Final audio output (regenerable)
+output/
+*.mp3
+*.m4a
+*.flac
+*.ogg
+
+# Resume checkpoint (machine-specific)
+progress.json
+
+# Temporary ffmpeg files
+.silence.wav
+.concat_list.txt
+final_list.txt
+
+# Hugging Face model cache (huge, downloaded on demand)
+.cache/
+huggingface/
+
+# ---------------------------------------------------------------------------
+# Optional: input text (uncomment if your text is private/copyrighted)
+# ---------------------------------------------------------------------------
+# chunks/
+# source.txt
+
+# ---------------------------------------------------------------------------
+# IDE / editor
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------------------------------------------------------------------------
+# macOS
+# ---------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# ---------------------------------------------------------------------------
+# Logs
+# ---------------------------------------------------------------------------
+*.log
+logs/
+EOF
+
+chunks/*
+!chunks/sample.txt
+!chunks/.gitkeep
+
+!out_wavs/.gitkeep
+!output/.gitkeep
